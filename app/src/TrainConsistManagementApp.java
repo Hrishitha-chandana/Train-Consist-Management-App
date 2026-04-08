@@ -1,9 +1,27 @@
 import java.util.*;
 
 /**
- * UC6: Map Bogie to Capacity using HashMap
+ * UC7: Sort Bogies by Capacity using Comparator
  */
 public class TrainConsistManagementApp {
+
+    // Bogie class (custom object)
+    static class Bogie {
+        String name;
+        int capacity;
+
+        // Constructor
+        Bogie(String name, int capacity) {
+            this.name = name;
+            this.capacity = capacity;
+        }
+
+        // toString() for printing
+        @Override
+        public String toString() {
+            return name + " (Capacity: " + capacity + ")";
+        }
+    }
 
     public static void main(String[] args) {
 
@@ -12,78 +30,26 @@ public class TrainConsistManagementApp {
         System.out.println(" Train Consist Management App ");
         System.out.println("=====================================");
 
-        // ================= UC1 =================
-        List<String> trainConsist = new ArrayList<>();
-        System.out.println("Train consist initialized.");
-        System.out.println("Initial number of bogies: " + trainConsist.size());
+        // ================= UC7 =================
 
-        // ================= UC2 =================
-        trainConsist.add("Sleeper");
-        trainConsist.add("AC Chair");
-        trainConsist.add("First Class");
+        // Create list of Bogie objects
+        List<Bogie> bogies = new ArrayList<>();
 
-        System.out.println("\nBogies after adding:");
-        System.out.println(trainConsist);
+        // Add passenger bogies
+        bogies.add(new Bogie("Sleeper", 72));
+        bogies.add(new Bogie("AC Chair", 54));
+        bogies.add(new Bogie("First Class", 24));
 
-        trainConsist.remove("AC Chair");
+        // Display before sorting
+        System.out.println("\nBefore Sorting:");
+        System.out.println(bogies);
 
-        System.out.println("\nBogies after removing AC Chair:");
-        System.out.println(trainConsist);
+        // Sort using Comparator (by capacity)
+        bogies.sort(Comparator.comparingInt(b -> b.capacity));
 
-        System.out.println("\nDoes Sleeper exist? " + trainConsist.contains("Sleeper"));
-
-        // ================= UC3 =================
-        Set<String> bogieIds = new HashSet<>();
-        bogieIds.add("BG101");
-        bogieIds.add("BG102");
-        bogieIds.add("BG103");
-        bogieIds.add("BG101");
-
-        System.out.println("\nUnique Bogie IDs:");
-        System.out.println(bogieIds);
-
-        // ================= UC4 =================
-        LinkedList<String> train = new LinkedList<>();
-        train.add("Engine");
-        train.add("Sleeper");
-        train.add("AC");
-        train.add("Cargo");
-        train.add("Guard");
-
-        train.add(2, "Pantry");
-        train.removeFirst();
-        train.removeLast();
-
-        System.out.println("\nOrdered Train Consist:");
-        System.out.println(train);
-
-        // ================= UC5 =================
-        LinkedHashSet<String> formation = new LinkedHashSet<>();
-        formation.add("Engine");
-        formation.add("Sleeper");
-        formation.add("Cargo");
-        formation.add("Guard");
-        formation.add("Sleeper"); // duplicate ignored
-
-        System.out.println("\nTrain Formation (LinkedHashSet):");
-        System.out.println(formation);
-
-        // ================= UC6 =================
-
-        // Create HashMap for bogie-capacity mapping
-        HashMap<String, Integer> bogieCapacity = new HashMap<>();
-
-        // Add bogie capacities
-        bogieCapacity.put("Sleeper", 72);
-        bogieCapacity.put("AC Chair", 54);
-        bogieCapacity.put("First Class", 24);
-
-        // Display bogie capacities
-        System.out.println("\nBogie Capacity Details:");
-
-        for (Map.Entry<String, Integer> entry : bogieCapacity.entrySet()) {
-            System.out.println(entry.getKey() + " -> Capacity: " + entry.getValue());
-        }
+        // Display after sorting
+        System.out.println("\nAfter Sorting by Capacity (Ascending):");
+        System.out.println(bogies);
 
         // ================= END =================
         System.out.println("\nSystem ready for further operations...");
