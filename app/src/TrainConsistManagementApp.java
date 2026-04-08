@@ -1,11 +1,25 @@
-import java.util.Scanner;
-import java.util.regex.Pattern;
-import java.util.regex.Matcher;
+import java.util.*;
 
 /**
- * UC11: Validate Train ID & Cargo Code using Regex
+ * UC12: Safety Compliance Check for Goods Bogies
  */
 public class TrainConsistManagementApp {
+
+    // Goods Bogie class
+    static class GoodsBogie {
+        String type;
+        String cargo;
+
+        GoodsBogie(String type, String cargo) {
+            this.type = type;
+            this.cargo = cargo;
+        }
+
+        @Override
+        public String toString() {
+            return type + " (" + cargo + ")";
+        }
+    }
 
     public static void main(String[] args) {
 
@@ -14,51 +28,34 @@ public class TrainConsistManagementApp {
         System.out.println(" Train Consist Management App ");
         System.out.println("=====================================");
 
-        Scanner scanner = new Scanner(System.in);
+        // ================= UC12 =================
 
-        // Take user input
-        System.out.print("\nEnter Train ID (Format: TRN-1234): ");
-        String trainId = scanner.nextLine();
+        // Create list of goods bogies
+        List<GoodsBogie> goodsBogies = new ArrayList<>();
 
-        System.out.print("Enter Cargo Code (Format: PET-AB): ");
-        String cargoCode = scanner.nextLine();
+        goodsBogies.add(new GoodsBogie("Cylindrical", "Petroleum")); // valid
+        goodsBogies.add(new GoodsBogie("Open", "Coal"));             // valid
+        goodsBogies.add(new GoodsBogie("Box", "Grain"));             // valid
 
-        // ================= UC11 =================
+        // Uncomment below line to test invalid case
+        // goodsBogies.add(new GoodsBogie("Cylindrical", "Coal"));   // INVALID
 
-        // Define regex patterns
-        String trainRegex = "TRN-\\d{4}";
-        String cargoRegex = "PET-[A-Z]{2}";
+        System.out.println("\nGoods Bogies:");
+        System.out.println(goodsBogies);
 
-        // Compile patterns
-        Pattern trainPattern = Pattern.compile(trainRegex);
-        Pattern cargoPattern = Pattern.compile(cargoRegex);
+        // Safety validation using allMatch()
+        boolean isSafe = goodsBogies.stream()
+                .allMatch(b ->
+                        // Rule:
+                        // If Cylindrical → must carry Petroleum
+                        !b.type.equals("Cylindrical") || b.cargo.equals("Petroleum")
+                );
 
-        // Create matchers
-        Matcher trainMatcher = trainPattern.matcher(trainId);
-        Matcher cargoMatcher = cargoPattern.matcher(cargoCode);
-
-        // Validate inputs
-        boolean isTrainValid = trainMatcher.matches();
-        boolean isCargoValid = cargoMatcher.matches();
-
-        // Display results
-        System.out.println("\nValidation Results:");
-
-        if (isTrainValid) {
-            System.out.println("Train ID is VALID");
-        } else {
-            System.out.println("Train ID is INVALID");
-        }
-
-        if (isCargoValid) {
-            System.out.println("Cargo Code is VALID");
-        } else {
-            System.out.println("Cargo Code is INVALID");
-        }
+        // Display result
+        System.out.println("\nSafety Compliance Status: " +
+                (isSafe ? "SAFE ✅" : "UNSAFE ❌"));
 
         // ================= END =================
         System.out.println("\nSystem ready for further operations...");
-
-        scanner.close();
     }
 }
