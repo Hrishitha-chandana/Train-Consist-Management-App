@@ -2,7 +2,7 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 /**
- * UC9: Group Bogies by Type using groupingBy
+ * UC10: Count Total Seats in Train using reduce()
  */
 public class TrainConsistManagementApp {
 
@@ -29,29 +29,25 @@ public class TrainConsistManagementApp {
         System.out.println(" Train Consist Management App ");
         System.out.println("=====================================");
 
-        // ================= UC7/UC8 BASE =================
+        // ================= BASE DATA =================
         List<Bogie> bogies = new ArrayList<>();
 
         bogies.add(new Bogie("Sleeper", 72));
         bogies.add(new Bogie("AC Chair", 54));
         bogies.add(new Bogie("First Class", 24));
-        bogies.add(new Bogie("Sleeper", 72)); // duplicate type for grouping
 
-        System.out.println("\nOriginal Bogie List:");
+        System.out.println("\nBogie List:");
         System.out.println(bogies);
 
-        // ================= UC9 =================
+        // ================= UC10 =================
 
-        // Group bogies by type (name)
-        Map<String, List<Bogie>> groupedBogies = bogies.stream()
-                .collect(Collectors.groupingBy(b -> b.name));
+        // Calculate total seating capacity
+        int totalSeats = bogies.stream()
+                .map(b -> b.capacity)          // extract capacity
+                .reduce(0, Integer::sum);      // aggregate
 
-        // Display grouped result
-        System.out.println("\nGrouped Bogies by Type:");
-
-        for (Map.Entry<String, List<Bogie>> entry : groupedBogies.entrySet()) {
-            System.out.println(entry.getKey() + " -> " + entry.getValue());
-        }
+        // Display result
+        System.out.println("\nTotal Seating Capacity: " + totalSeats);
 
         // ================= END =================
         System.out.println("\nSystem ready for further operations...");
