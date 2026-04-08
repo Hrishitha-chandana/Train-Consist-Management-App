@@ -1,8 +1,10 @@
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 /**
- * UC2: Add Passenger Bogies to Train (ArrayList Operations)
+ * UC3: Track Unique Bogie IDs using HashSet
  */
 public class TrainConsistManagementApp {
 
@@ -13,39 +15,43 @@ public class TrainConsistManagementApp {
         System.out.println(" Train Consist Management App ");
         System.out.println("=====================================");
 
-        // Initialize train consist
+        // ================= UC1 =================
         List<String> trainConsist = new ArrayList<>();
         System.out.println("Train consist initialized.");
         System.out.println("Initial number of bogies: " + trainConsist.size());
 
-        // ================= UC2 START =================
-
-        // Add passenger bogies
+        // ================= UC2 =================
         trainConsist.add("Sleeper");
         trainConsist.add("AC Chair");
         trainConsist.add("First Class");
 
-        // Display bogies after insertion
         System.out.println("\nBogies after adding:");
         System.out.println(trainConsist);
 
-        // Remove a bogie (AC Chair)
         trainConsist.remove("AC Chair");
 
-        // Display after removal
         System.out.println("\nBogies after removing AC Chair:");
         System.out.println(trainConsist);
 
-        // Check if Sleeper exists
-        boolean exists = trainConsist.contains("Sleeper");
-        System.out.println("\nDoes Sleeper bogie exist? " + exists);
+        System.out.println("\nDoes Sleeper exist? " + trainConsist.contains("Sleeper"));
 
-        // Final state
-        System.out.println("\nFinal train consist:");
-        System.out.println(trainConsist);
+        // ================= UC3 =================
 
-        // ================= UC2 END =================
+        // Create HashSet for unique bogie IDs
+        Set<String> bogieIds = new HashSet<>();
 
+        // Add bogie IDs (with duplicates intentionally)
+        bogieIds.add("BG101");
+        bogieIds.add("BG102");
+        bogieIds.add("BG103");
+        bogieIds.add("BG101"); // duplicate
+        bogieIds.add("BG102"); // duplicate
+
+        // Display unique bogie IDs
+        System.out.println("\nUnique Bogie IDs (duplicates automatically removed):");
+        System.out.println(bogieIds);
+
+        // ================= END =================
         System.out.println("\nSystem ready for further operations...");
     }
 }
