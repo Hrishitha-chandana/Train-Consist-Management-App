@@ -1,10 +1,11 @@
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Set;
 
 /**
- * UC3: Track Unique Bogie IDs using HashSet
+ * UC4: Maintain Ordered Bogie IDs using LinkedList
  */
 public class TrainConsistManagementApp {
 
@@ -36,20 +37,46 @@ public class TrainConsistManagementApp {
         System.out.println("\nDoes Sleeper exist? " + trainConsist.contains("Sleeper"));
 
         // ================= UC3 =================
-
-        // Create HashSet for unique bogie IDs
         Set<String> bogieIds = new HashSet<>();
-
-        // Add bogie IDs (with duplicates intentionally)
         bogieIds.add("BG101");
         bogieIds.add("BG102");
         bogieIds.add("BG103");
         bogieIds.add("BG101"); // duplicate
-        bogieIds.add("BG102"); // duplicate
 
-        // Display unique bogie IDs
-        System.out.println("\nUnique Bogie IDs (duplicates automatically removed):");
+        System.out.println("\nUnique Bogie IDs:");
         System.out.println(bogieIds);
+
+        // ================= UC4 =================
+
+        // Create LinkedList for ordered train consist
+        LinkedList<String> train = new LinkedList<>();
+
+        // Add bogies
+        train.add("Engine");
+        train.add("Sleeper");
+        train.add("AC");
+        train.add("Cargo");
+        train.add("Guard");
+
+        System.out.println("\nInitial Train Consist:");
+        System.out.println(train);
+
+        // Insert Pantry Car at position 2 (index starts from 0)
+        train.add(2, "Pantry");
+
+        System.out.println("\nAfter adding Pantry Car at position 2:");
+        System.out.println(train);
+
+        // Remove first and last bogies
+        train.removeFirst();
+        train.removeLast();
+
+        System.out.println("\nAfter removing first and last bogies:");
+        System.out.println(train);
+
+        // Final state
+        System.out.println("\nFinal ordered train consist:");
+        System.out.println(train);
 
         // ================= END =================
         System.out.println("\nSystem ready for further operations...");
