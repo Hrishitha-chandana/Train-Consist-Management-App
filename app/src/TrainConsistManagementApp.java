@@ -1,22 +1,21 @@
 import java.util.*;
+import java.util.stream.Collectors;
 
 /**
- * UC7: Sort Bogies by Capacity using Comparator
+ * UC8: Filter Passenger Bogies using Streams
  */
 public class TrainConsistManagementApp {
 
-    // Bogie class (custom object)
+    // Bogie class
     static class Bogie {
         String name;
         int capacity;
 
-        // Constructor
         Bogie(String name, int capacity) {
             this.name = name;
             this.capacity = capacity;
         }
 
-        // toString() for printing
         @Override
         public String toString() {
             return name + " (Capacity: " + capacity + ")";
@@ -30,25 +29,29 @@ public class TrainConsistManagementApp {
         System.out.println(" Train Consist Management App ");
         System.out.println("=====================================");
 
-        // ================= UC7 =================
-
-        // Create list of Bogie objects
+        // ================= UC7 (base data) =================
         List<Bogie> bogies = new ArrayList<>();
 
-        // Add passenger bogies
         bogies.add(new Bogie("Sleeper", 72));
         bogies.add(new Bogie("AC Chair", 54));
         bogies.add(new Bogie("First Class", 24));
 
-        // Display before sorting
-        System.out.println("\nBefore Sorting:");
+        System.out.println("\nOriginal Bogie List:");
         System.out.println(bogies);
 
-        // Sort using Comparator (by capacity)
-        bogies.sort(Comparator.comparingInt(b -> b.capacity));
+        // ================= UC8 =================
 
-        // Display after sorting
-        System.out.println("\nAfter Sorting by Capacity (Ascending):");
+        // Filter bogies with capacity > 60
+        List<Bogie> filteredBogies = bogies.stream()
+                .filter(b -> b.capacity > 60)
+                .collect(Collectors.toList());
+
+        // Display filtered result
+        System.out.println("\nFiltered Bogies (Capacity > 60):");
+        System.out.println(filteredBogies);
+
+        // Verify original list unchanged
+        System.out.println("\nOriginal Bogie List After Filtering (unchanged):");
         System.out.println(bogies);
 
         // ================= END =================
