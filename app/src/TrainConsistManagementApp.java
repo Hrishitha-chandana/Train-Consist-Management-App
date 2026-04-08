@@ -1,7 +1,7 @@
 import java.util.Arrays;
 
 /**
- * UC19: Binary Search for Bogie ID
+ * UC20: Exception Handling During Search Operations
  */
 public class TrainConsistManagementApp {
 
@@ -11,50 +11,42 @@ public class TrainConsistManagementApp {
         System.out.println(" Train Consist Management App ");
         System.out.println("=====================================");
 
-        // ================= UC19 =================
+        // ================= UC20 =================
 
-        // Unsorted bogie IDs
-        String[] bogieIDs = {"BG309", "BG101", "BG550", "BG205", "BG412"};
+        // Case 1: Empty bogie list (to test exception)
+        String[] bogieIDs = {};
 
-        // Search key
-        String searchKey = "BG205";
+        // Case 2: Uncomment to test normal behavior
+        // String[] bogieIDs = {"BG101", "BG205", "BG309"};
 
-        // Step 1: Sort the array (important!)
-        Arrays.sort(bogieIDs);
+        String searchKey = "BG101";
 
-        System.out.println("\nSorted Bogie IDs:");
-        System.out.println(Arrays.toString(bogieIDs));
+        try {
 
-        System.out.println("\nSearching for Bogie ID: " + searchKey);
-
-        // Binary Search
-        int low = 0;
-        int high = bogieIDs.length - 1;
-        boolean found = false;
-
-        while (low <= high) {
-
-            int mid = (low + high) / 2;
-
-            int result = bogieIDs[mid].compareTo(searchKey);
-
-            if (result == 0) {
-                found = true;
-                System.out.println("Bogie found at position: " + mid);
-                break;
+            // 🔴 Fail-Fast Check
+            if (bogieIDs.length == 0) {
+                throw new IllegalStateException("Cannot perform search: Train has no bogies.");
             }
-            else if (result < 0) {
-                // mid value < search key → go right
-                low = mid + 1;
-            }
-            else {
-                // mid value > search key → go left
-                high = mid - 1;
-            }
-        }
 
-        if (!found) {
-            System.out.println("Bogie not found in the train consist.");
+            // Proceed with search (Linear Search here)
+            boolean found = false;
+
+            for (String id : bogieIDs) {
+                if (id.equals(searchKey)) {
+                    found = true;
+                    break;
+                }
+            }
+
+            // Result display
+            if (found) {
+                System.out.println("Bogie found: " + searchKey);
+            } else {
+                System.out.println("Bogie not found: " + searchKey);
+            }
+
+        } catch (IllegalStateException e) {
+            System.out.println("ERROR: " + e.getMessage());
         }
 
         // ================= END =================
