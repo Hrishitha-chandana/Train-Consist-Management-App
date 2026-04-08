@@ -1,7 +1,7 @@
 import java.util.Arrays;
 
 /**
- * UC18: Linear Search for Bogie ID
+ * UC19: Binary Search for Bogie ID
  */
 public class TrainConsistManagementApp {
 
@@ -11,28 +11,45 @@ public class TrainConsistManagementApp {
         System.out.println(" Train Consist Management App ");
         System.out.println("=====================================");
 
-        // ================= UC18 =================
+        // ================= UC19 =================
 
-        // Array of bogie IDs (unsorted)
-        String[] bogieIDs = {"BG101", "BG205", "BG309", "BG412", "BG550"};
+        // Unsorted bogie IDs
+        String[] bogieIDs = {"BG309", "BG101", "BG550", "BG205", "BG412"};
 
         // Search key
-        String searchKey = "BG309";
+        String searchKey = "BG205";
 
-        System.out.println("\nBogie List:");
+        // Step 1: Sort the array (important!)
+        Arrays.sort(bogieIDs);
+
+        System.out.println("\nSorted Bogie IDs:");
         System.out.println(Arrays.toString(bogieIDs));
 
         System.out.println("\nSearching for Bogie ID: " + searchKey);
 
-        // Linear Search
+        // Binary Search
+        int low = 0;
+        int high = bogieIDs.length - 1;
         boolean found = false;
 
-        for (int i = 0; i < bogieIDs.length; i++) {
+        while (low <= high) {
 
-            if (bogieIDs[i].equals(searchKey)) {
+            int mid = (low + high) / 2;
+
+            int result = bogieIDs[mid].compareTo(searchKey);
+
+            if (result == 0) {
                 found = true;
-                System.out.println("Bogie found at position: " + i);
-                break; // Early termination
+                System.out.println("Bogie found at position: " + mid);
+                break;
+            }
+            else if (result < 0) {
+                // mid value < search key → go right
+                low = mid + 1;
+            }
+            else {
+                // mid value > search key → go left
+                high = mid - 1;
             }
         }
 
