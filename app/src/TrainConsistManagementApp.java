@@ -2,7 +2,7 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 /**
- * UC8: Filter Passenger Bogies using Streams
+ * UC9: Group Bogies by Type using groupingBy
  */
 public class TrainConsistManagementApp {
 
@@ -29,30 +29,29 @@ public class TrainConsistManagementApp {
         System.out.println(" Train Consist Management App ");
         System.out.println("=====================================");
 
-        // ================= UC7 (base data) =================
+        // ================= UC7/UC8 BASE =================
         List<Bogie> bogies = new ArrayList<>();
 
         bogies.add(new Bogie("Sleeper", 72));
         bogies.add(new Bogie("AC Chair", 54));
         bogies.add(new Bogie("First Class", 24));
+        bogies.add(new Bogie("Sleeper", 72)); // duplicate type for grouping
 
         System.out.println("\nOriginal Bogie List:");
         System.out.println(bogies);
 
-        // ================= UC8 =================
+        // ================= UC9 =================
 
-        // Filter bogies with capacity > 60
-        List<Bogie> filteredBogies = bogies.stream()
-                .filter(b -> b.capacity > 60)
-                .collect(Collectors.toList());
+        // Group bogies by type (name)
+        Map<String, List<Bogie>> groupedBogies = bogies.stream()
+                .collect(Collectors.groupingBy(b -> b.name));
 
-        // Display filtered result
-        System.out.println("\nFiltered Bogies (Capacity > 60):");
-        System.out.println(filteredBogies);
+        // Display grouped result
+        System.out.println("\nGrouped Bogies by Type:");
 
-        // Verify original list unchanged
-        System.out.println("\nOriginal Bogie List After Filtering (unchanged):");
-        System.out.println(bogies);
+        for (Map.Entry<String, List<Bogie>> entry : groupedBogies.entrySet()) {
+            System.out.println(entry.getKey() + " -> " + entry.getValue());
+        }
 
         // ================= END =================
         System.out.println("\nSystem ready for further operations...");
