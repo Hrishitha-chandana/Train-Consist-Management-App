@@ -1,12 +1,7 @@
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.LinkedHashSet;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 /**
- * UC5: Preserve Insertion Order using LinkedHashSet
+ * UC6: Map Bogie to Capacity using HashMap
  */
 public class TrainConsistManagementApp {
 
@@ -63,22 +58,32 @@ public class TrainConsistManagementApp {
         System.out.println(train);
 
         // ================= UC5 =================
-
-        // Create LinkedHashSet for ordered + unique bogies
         LinkedHashSet<String> formation = new LinkedHashSet<>();
-
-        // Add bogies
         formation.add("Engine");
         formation.add("Sleeper");
         formation.add("Cargo");
         formation.add("Guard");
+        formation.add("Sleeper"); // duplicate ignored
 
-        // Add duplicate
-        formation.add("Sleeper"); // will be ignored
-
-        // Display final formation
         System.out.println("\nTrain Formation (LinkedHashSet):");
         System.out.println(formation);
+
+        // ================= UC6 =================
+
+        // Create HashMap for bogie-capacity mapping
+        HashMap<String, Integer> bogieCapacity = new HashMap<>();
+
+        // Add bogie capacities
+        bogieCapacity.put("Sleeper", 72);
+        bogieCapacity.put("AC Chair", 54);
+        bogieCapacity.put("First Class", 24);
+
+        // Display bogie capacities
+        System.out.println("\nBogie Capacity Details:");
+
+        for (Map.Entry<String, Integer> entry : bogieCapacity.entrySet()) {
+            System.out.println(entry.getKey() + " -> Capacity: " + entry.getValue());
+        }
 
         // ================= END =================
         System.out.println("\nSystem ready for further operations...");
