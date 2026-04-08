@@ -1,11 +1,12 @@
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Set;
 
 /**
- * UC4: Maintain Ordered Bogie IDs using LinkedList
+ * UC5: Preserve Insertion Order using LinkedHashSet
  */
 public class TrainConsistManagementApp {
 
@@ -41,42 +42,43 @@ public class TrainConsistManagementApp {
         bogieIds.add("BG101");
         bogieIds.add("BG102");
         bogieIds.add("BG103");
-        bogieIds.add("BG101"); // duplicate
+        bogieIds.add("BG101");
 
         System.out.println("\nUnique Bogie IDs:");
         System.out.println(bogieIds);
 
         // ================= UC4 =================
-
-        // Create LinkedList for ordered train consist
         LinkedList<String> train = new LinkedList<>();
-
-        // Add bogies
         train.add("Engine");
         train.add("Sleeper");
         train.add("AC");
         train.add("Cargo");
         train.add("Guard");
 
-        System.out.println("\nInitial Train Consist:");
-        System.out.println(train);
-
-        // Insert Pantry Car at position 2 (index starts from 0)
         train.add(2, "Pantry");
-
-        System.out.println("\nAfter adding Pantry Car at position 2:");
-        System.out.println(train);
-
-        // Remove first and last bogies
         train.removeFirst();
         train.removeLast();
 
-        System.out.println("\nAfter removing first and last bogies:");
+        System.out.println("\nOrdered Train Consist:");
         System.out.println(train);
 
-        // Final state
-        System.out.println("\nFinal ordered train consist:");
-        System.out.println(train);
+        // ================= UC5 =================
+
+        // Create LinkedHashSet for ordered + unique bogies
+        LinkedHashSet<String> formation = new LinkedHashSet<>();
+
+        // Add bogies
+        formation.add("Engine");
+        formation.add("Sleeper");
+        formation.add("Cargo");
+        formation.add("Guard");
+
+        // Add duplicate
+        formation.add("Sleeper"); // will be ignored
+
+        // Display final formation
+        System.out.println("\nTrain Formation (LinkedHashSet):");
+        System.out.println(formation);
 
         // ================= END =================
         System.out.println("\nSystem ready for further operations...");
