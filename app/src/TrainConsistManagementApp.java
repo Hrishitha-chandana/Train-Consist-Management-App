@@ -1,53 +1,9 @@
-import java.util.*;
+import java.util.Arrays;
 
 /**
- * UC15: Safe Cargo Assignment using try-catch-finally
+ * UC16: Bubble Sort for Passenger Bogie Capacities
  */
 public class TrainConsistManagementApp {
-
-    // ================= CUSTOM RUNTIME EXCEPTION =================
-    static class CargoSafetyException extends RuntimeException {
-        public CargoSafetyException(String message) {
-            super(message);
-        }
-    }
-
-    // ================= GOODS BOGIE =================
-    static class GoodsBogie {
-        String type;
-        String cargo;
-
-        GoodsBogie(String type) {
-            this.type = type;
-        }
-
-        // Method to assign cargo safely
-        public void assignCargo(String cargo) {
-
-            try {
-                // Rule:
-                // Rectangular bogie cannot carry Petroleum
-                if (type.equals("Rectangular") && cargo.equals("Petroleum")) {
-                    throw new CargoSafetyException("Unsafe: Rectangular bogie cannot carry Petroleum");
-                }
-
-                // If safe → assign cargo
-                this.cargo = cargo;
-                System.out.println("Cargo assigned successfully: " + type + " -> " + cargo);
-
-            } catch (CargoSafetyException e) {
-                System.out.println("Error: " + e.getMessage());
-
-            } finally {
-                System.out.println("Assignment attempt completed for " + type);
-            }
-        }
-
-        @Override
-        public String toString() {
-            return type + " (" + (cargo != null ? cargo : "No Cargo") + ")";
-        }
-    }
 
     public static void main(String[] args) {
 
@@ -55,28 +11,37 @@ public class TrainConsistManagementApp {
         System.out.println(" Train Consist Management App ");
         System.out.println("=====================================");
 
-        // ================= UC15 =================
+        // ================= UC16 =================
 
-        // Create bogies
-        GoodsBogie b1 = new GoodsBogie("Cylindrical");
-        GoodsBogie b2 = new GoodsBogie("Rectangular");
+        // Unsorted capacities
+        int[] capacities = {72, 56, 24, 70, 60};
 
-        // Safe assignment
-        b1.assignCargo("Petroleum");
+        System.out.println("\nOriginal Capacities:");
+        System.out.println(Arrays.toString(capacities));
 
-        System.out.println();
+        // Bubble Sort
+        int n = capacities.length;
 
-        // Unsafe assignment
-        b2.assignCargo("Petroleum");
+        for (int i = 0; i < n - 1; i++) {
 
-        System.out.println();
+            for (int j = 0; j < n - i - 1; j++) {
 
-        // Program continues normally
-        System.out.println("Final Bogie States:");
-        System.out.println(b1);
-        System.out.println(b2);
+                // Compare adjacent elements
+                if (capacities[j] > capacities[j + 1]) {
+
+                    // Swap
+                    int temp = capacities[j];
+                    capacities[j] = capacities[j + 1];
+                    capacities[j + 1] = temp;
+                }
+            }
+        }
+
+        // Display sorted array
+        System.out.println("\nSorted Capacities (Ascending):");
+        System.out.println(Arrays.toString(capacities));
 
         // ================= END =================
-        System.out.println("\nSystem running safely...");
+        System.out.println("\nSystem ready for further operations...");
     }
 }
