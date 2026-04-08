@@ -1,24 +1,36 @@
 import java.util.*;
-import java.util.stream.Collectors;
 
 /**
- * UC13: Performance Comparison (Loops vs Streams)
+ * UC14: Custom Exception for Invalid Bogie Capacity
  */
 public class TrainConsistManagementApp {
 
-    // Bogie class
-    static class Bogie {
-        String name;
+    // ================= CUSTOM EXCEPTION =================
+    static class InvalidCapacityException extends Exception {
+        public InvalidCapacityException(String message) {
+            super(message);
+        }
+    }
+
+    // ================= PASSENGER BOGIE =================
+    static class PassengerBogie {
+        String type;
         int capacity;
 
-        Bogie(String name, int capacity) {
-            this.name = name;
+        // Constructor with validation
+        PassengerBogie(String type, int capacity) throws InvalidCapacityException {
+
+            if (capacity <= 0) {
+                throw new InvalidCapacityException("Capacity must be greater than zero");
+            }
+
+            this.type = type;
             this.capacity = capacity;
         }
 
         @Override
         public String toString() {
-            return name + "(" + capacity + ")";
+            return type + " (Capacity: " + capacity + ")";
         }
     }
 
@@ -28,47 +40,27 @@ public class TrainConsistManagementApp {
         System.out.println(" Train Consist Management App ");
         System.out.println("=====================================");
 
-        // ================= DATASET =================
-        List<Bogie> bogies = new ArrayList<>();
+        // ================= UC14 =================
 
-        // Create large dataset (important for benchmarking)
-        for (int i = 0; i < 100000; i++) {
-            bogies.add(new Bogie("Sleeper", 72));
-            bogies.add(new Bogie("AC Chair", 54));
-            bogies.add(new Bogie("First Class", 24));
+        List<PassengerBogie> bogies = new ArrayList<>();
+
+        try {
+            // Valid bogies
+            bogies.add(new PassengerBogie("Sleeper", 72));
+            bogies.add(new PassengerBogie("AC Chair", 54));
+
+            // Invalid bogie (test case)
+            bogies.add(new PassengerBogie("First Class", -10)); // ❌ throws exception
+
+        } catch (InvalidCapacityException e) {
+            System.out.println("\nError: " + e.getMessage());
         }
 
-        // ================= LOOP APPROACH =================
-        long startLoop = System.nanoTime();
-
-        List<Bogie> loopResult = new ArrayList<>();
-        for (Bogie b : bogies) {
-            if (b.capacity > 60) {
-                loopResult.add(b);
-            }
-        }
-
-        long endLoop = System.nanoTime();
-        long loopTime = endLoop - startLoop;
-
-        // ================= STREAM APPROACH =================
-        long startStream = System.nanoTime();
-
-        List<Bogie> streamResult = bogies.stream()
-                .filter(b -> b.capacity > 60)
-                .collect(Collectors.toList());
-
-        long endStream = System.nanoTime();
-        long streamTime = endStream - startStream;
-
-        // ================= RESULTS =================
-        System.out.println("\nLoop Result Size: " + loopResult.size());
-        System.out.println("Stream Result Size: " + streamResult.size());
-
-        System.out.println("\nLoop Execution Time (ns): " + loopTime);
-        System.out.println("Stream Execution Time (ns): " + streamTime);
+        // Display valid bogies only
+        System.out.println("\nFinal Bogie List:");
+        System.out.println(bogies);
 
         // ================= END =================
-        System.out.println("\nSystem ready for further operations...");
+        System.out.println("\nSystem running safely...");
     }
 }
