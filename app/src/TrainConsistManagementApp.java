@@ -1,7 +1,7 @@
 import java.util.Arrays;
 
 /**
- * UC17: Sort Bogie Names using Arrays.sort()
+ * UC18: Linear Search for Bogie ID
  */
 public class TrainConsistManagementApp {
 
@@ -11,27 +11,34 @@ public class TrainConsistManagementApp {
         System.out.println(" Train Consist Management App ");
         System.out.println("=====================================");
 
-        // ================= UC17 =================
+        // ================= UC18 =================
 
-        // Unsorted bogie names
-        String[] bogieNames = {
-                "Sleeper",
-                "AC Chair",
-                "First Class",
-                "General",
-                "Luxury"
-        };
+        // Array of bogie IDs (unsorted)
+        String[] bogieIDs = {"BG101", "BG205", "BG309", "BG412", "BG550"};
 
-        // Display original array
-        System.out.println("\nOriginal Bogie Names:");
-        System.out.println(Arrays.toString(bogieNames));
+        // Search key
+        String searchKey = "BG309";
 
-        // Sort using built-in method
-        Arrays.sort(bogieNames);
+        System.out.println("\nBogie List:");
+        System.out.println(Arrays.toString(bogieIDs));
 
-        // Display sorted array
-        System.out.println("\nSorted Bogie Names (Alphabetical):");
-        System.out.println(Arrays.toString(bogieNames));
+        System.out.println("\nSearching for Bogie ID: " + searchKey);
+
+        // Linear Search
+        boolean found = false;
+
+        for (int i = 0; i < bogieIDs.length; i++) {
+
+            if (bogieIDs[i].equals(searchKey)) {
+                found = true;
+                System.out.println("Bogie found at position: " + i);
+                break; // Early termination
+            }
+        }
+
+        if (!found) {
+            System.out.println("Bogie not found in the train consist.");
+        }
 
         // ================= END =================
         System.out.println("\nSystem ready for further operations...");
