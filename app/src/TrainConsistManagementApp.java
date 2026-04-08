@@ -1,36 +1,51 @@
 import java.util.*;
 
 /**
- * UC14: Custom Exception for Invalid Bogie Capacity
+ * UC15: Safe Cargo Assignment using try-catch-finally
  */
 public class TrainConsistManagementApp {
 
-    // ================= CUSTOM EXCEPTION =================
-    static class InvalidCapacityException extends Exception {
-        public InvalidCapacityException(String message) {
+    // ================= CUSTOM RUNTIME EXCEPTION =================
+    static class CargoSafetyException extends RuntimeException {
+        public CargoSafetyException(String message) {
             super(message);
         }
     }
 
-    // ================= PASSENGER BOGIE =================
-    static class PassengerBogie {
+    // ================= GOODS BOGIE =================
+    static class GoodsBogie {
         String type;
-        int capacity;
+        String cargo;
 
-        // Constructor with validation
-        PassengerBogie(String type, int capacity) throws InvalidCapacityException {
-
-            if (capacity <= 0) {
-                throw new InvalidCapacityException("Capacity must be greater than zero");
-            }
-
+        GoodsBogie(String type) {
             this.type = type;
-            this.capacity = capacity;
+        }
+
+        // Method to assign cargo safely
+        public void assignCargo(String cargo) {
+
+            try {
+                // Rule:
+                // Rectangular bogie cannot carry Petroleum
+                if (type.equals("Rectangular") && cargo.equals("Petroleum")) {
+                    throw new CargoSafetyException("Unsafe: Rectangular bogie cannot carry Petroleum");
+                }
+
+                // If safe → assign cargo
+                this.cargo = cargo;
+                System.out.println("Cargo assigned successfully: " + type + " -> " + cargo);
+
+            } catch (CargoSafetyException e) {
+                System.out.println("Error: " + e.getMessage());
+
+            } finally {
+                System.out.println("Assignment attempt completed for " + type);
+            }
         }
 
         @Override
         public String toString() {
-            return type + " (Capacity: " + capacity + ")";
+            return type + " (" + (cargo != null ? cargo : "No Cargo") + ")";
         }
     }
 
@@ -40,25 +55,26 @@ public class TrainConsistManagementApp {
         System.out.println(" Train Consist Management App ");
         System.out.println("=====================================");
 
-        // ================= UC14 =================
+        // ================= UC15 =================
 
-        List<PassengerBogie> bogies = new ArrayList<>();
+        // Create bogies
+        GoodsBogie b1 = new GoodsBogie("Cylindrical");
+        GoodsBogie b2 = new GoodsBogie("Rectangular");
 
-        try {
-            // Valid bogies
-            bogies.add(new PassengerBogie("Sleeper", 72));
-            bogies.add(new PassengerBogie("AC Chair", 54));
+        // Safe assignment
+        b1.assignCargo("Petroleum");
 
-            // Invalid bogie (test case)
-            bogies.add(new PassengerBogie("First Class", -10)); // ❌ throws exception
+        System.out.println();
 
-        } catch (InvalidCapacityException e) {
-            System.out.println("\nError: " + e.getMessage());
-        }
+        // Unsafe assignment
+        b2.assignCargo("Petroleum");
 
-        // Display valid bogies only
-        System.out.println("\nFinal Bogie List:");
-        System.out.println(bogies);
+        System.out.println();
+
+        // Program continues normally
+        System.out.println("Final Bogie States:");
+        System.out.println(b1);
+        System.out.println(b2);
 
         // ================= END =================
         System.out.println("\nSystem running safely...");
