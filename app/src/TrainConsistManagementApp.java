@@ -1,59 +1,72 @@
 import java.util.*;
+import java.util.stream.Collectors;
 
 /**
- * UC12: Safety Compliance Check for Goods Bogies
+ * UC13: Performance Comparison (Loops vs Streams)
  */
 public class TrainConsistManagementApp {
 
-    // Goods Bogie class
-    static class GoodsBogie {
-        String type;
-        String cargo;
+    // Bogie class
+    static class Bogie {
+        String name;
+        int capacity;
 
-        GoodsBogie(String type, String cargo) {
-            this.type = type;
-            this.cargo = cargo;
+        Bogie(String name, int capacity) {
+            this.name = name;
+            this.capacity = capacity;
         }
 
         @Override
         public String toString() {
-            return type + " (" + cargo + ")";
+            return name + "(" + capacity + ")";
         }
     }
 
     public static void main(String[] args) {
 
-        // Welcome Message
         System.out.println("=====================================");
         System.out.println(" Train Consist Management App ");
         System.out.println("=====================================");
 
-        // ================= UC12 =================
+        // ================= DATASET =================
+        List<Bogie> bogies = new ArrayList<>();
 
-        // Create list of goods bogies
-        List<GoodsBogie> goodsBogies = new ArrayList<>();
+        // Create large dataset (important for benchmarking)
+        for (int i = 0; i < 100000; i++) {
+            bogies.add(new Bogie("Sleeper", 72));
+            bogies.add(new Bogie("AC Chair", 54));
+            bogies.add(new Bogie("First Class", 24));
+        }
 
-        goodsBogies.add(new GoodsBogie("Cylindrical", "Petroleum")); // valid
-        goodsBogies.add(new GoodsBogie("Open", "Coal"));             // valid
-        goodsBogies.add(new GoodsBogie("Box", "Grain"));             // valid
+        // ================= LOOP APPROACH =================
+        long startLoop = System.nanoTime();
 
-        // Uncomment below line to test invalid case
-        // goodsBogies.add(new GoodsBogie("Cylindrical", "Coal"));   // INVALID
+        List<Bogie> loopResult = new ArrayList<>();
+        for (Bogie b : bogies) {
+            if (b.capacity > 60) {
+                loopResult.add(b);
+            }
+        }
 
-        System.out.println("\nGoods Bogies:");
-        System.out.println(goodsBogies);
+        long endLoop = System.nanoTime();
+        long loopTime = endLoop - startLoop;
 
-        // Safety validation using allMatch()
-        boolean isSafe = goodsBogies.stream()
-                .allMatch(b ->
-                        // Rule:
-                        // If Cylindrical → must carry Petroleum
-                        !b.type.equals("Cylindrical") || b.cargo.equals("Petroleum")
-                );
+        // ================= STREAM APPROACH =================
+        long startStream = System.nanoTime();
 
-        // Display result
-        System.out.println("\nSafety Compliance Status: " +
-                (isSafe ? "SAFE ✅" : "UNSAFE ❌"));
+        List<Bogie> streamResult = bogies.stream()
+                .filter(b -> b.capacity > 60)
+                .collect(Collectors.toList());
+
+        long endStream = System.nanoTime();
+        long streamTime = endStream - startStream;
+
+        // ================= RESULTS =================
+        System.out.println("\nLoop Result Size: " + loopResult.size());
+        System.out.println("Stream Result Size: " + streamResult.size());
+
+        System.out.println("\nLoop Execution Time (ns): " + loopTime);
+        System.out.println("Stream Execution Time (ns): " + streamTime);
 
         // ================= END =================
         System.out.println("\nSystem ready for further operations...");
